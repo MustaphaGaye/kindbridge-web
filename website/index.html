@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KindBridge — Account Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page">
+  <a href="#main-auth" class="skip-link">Skip to account access form</a>
+
+  <div class="auth-layout">
+    <!-- Left Branding Panel -->
+    <aside class="auth-brand" aria-label="KindBridge overview">
+      <div class="auth-tiles" aria-hidden="true">
+        <div class="auth-tile auth-tile--1"></div>
+        <div class="auth-tile auth-tile--2"></div>
+        <div class="auth-tile auth-tile--3"></div>
+        <div class="auth-tile auth-tile--4"></div>
+      </div>
+
+      <div class="auth-brand__top">
+        <a href="index.html" class="logo-slot" aria-label="KindBridge Home">
+          <span class="org-logo-wrap org-logo-wrap--on-dark">
+            <img class="org-logo" src="assets/kindbridge-logo-icon.png" alt="KindBridge official logo">
+          </span>
+          <span class="logo-brand-text">
+            <span class="logo-brand-name">KindBridge</span>
+            <span class="logo-brand-sub">Community Assistance</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="auth-brand__body">
+        <h1 class="auth-brand__heading">Stronger together.</h1>
+        <p class="auth-brand__copy">
+          One place to connect community members seeking assistance with volunteers supporting
+          education and sports programmes.
+        </p>
+
+        <div class="focus-pills" aria-label="Confirmed organisational focus areas">
+          <span class="focus-pill">
+            <span class="focus-pill__dot focus-pill__dot--blue" aria-hidden="true"></span>
+            Education Support
+          </span>
+          <span class="focus-pill">
+            <span class="focus-pill__dot" aria-hidden="true"></span>
+            Sports Support
+          </span>
+        </div>
+
+        <p class="auth-brand__note">
+          Supporting communities through education and sports initiatives.
+        </p>
+      </div>
+
+      <div class="auth-brand__footer">
+        <button type="button" class="auth-brand__home-link link-btn" data-module-link="home" style="color:#FFFFFF;">
+          &larr; Back to Home
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Form Panel -->
+    <main id="main-auth" class="auth-main">
+      <section class="auth-card" aria-label="Sign in or create an account">
+        <span class="prototype-tag">KindBridge Account Portal</span>
+
+        <!-- Mode Switcher Tabs -->
+        <div class="auth-tabs" role="tablist" aria-label="Account access mode">
+          <button
+            type="button"
+            class="auth-tab"
+            role="tab"
+            id="tab-signin"
+            aria-controls="panel-signin"
+            aria-selected="true"
+          >
+            Sign In
+          </button>
+          <button
+            type="button"
+            class="auth-tab"
+            role="tab"
+            id="tab-register"
+            aria-controls="panel-register"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Create Account
+          </button>
+        </div>
+
+        <!-- Shared Feedback Banner -->
+        <div id="auth-feedback" class="alert" role="status" aria-live="polite" hidden></div>
+
+        <!-- SIGN IN PANEL -->
+        <div id="panel-signin" role="tabpanel" aria-labelledby="tab-signin">
+          <h2 class="auth-title">Welcome back</h2>
+          <p class="auth-subtitle">Sign in to access your role-specific dashboard.</p>
+
+          <form id="signin-form" novalidate>
+            <fieldset class="role-fieldset">
+              <legend class="form-label">Dashboard role <span class="required-mark" aria-hidden="true">*</span></legend>
+              <p class="form-hint" style="margin-top:0;margin-bottom:0.35rem;">
+                Select the account dashboard you would like to open.
+              </p>
+              <div class="role-grid">
+                <label class="role-card role-card--selected">
+                  <input type="radio" name="signinRole" value="beneficiary" checked>
+                  <span class="role-card__header">
+                    <span class="role-card__title">Beneficiary</span>
+                    <span class="role-card__badge" aria-hidden="true">&#10003;</span>
+                  </span>
+                  <span class="role-card__desc">Track education &amp; sports assistance requests.</span>
+                </label>
+                <label class="role-card">
+                  <input type="radio" name="signinRole" value="volunteer">
+                  <span class="role-card__header">
+                    <span class="role-card__title">Volunteer</span>
+                    <span class="role-card__badge" aria-hidden="true">&#10003;</span>
+                  </span>
+                  <span class="role-card__desc">View upcoming &amp; completed activities.</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-group">
+              <label for="signin-email" class="form-label">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="email"
+                id="signin-email"
+                name="email"
+                class="form-input"
+                autocomplete="email"
+                placeholder="name@example.org"
+                required
+                aria-describedby="signin-email-error"
+              >
+              <p id="signin-email-error" class="form-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="signin-password" class="form-label">Password <span class="required-mark" aria-hidden="true">*</span></label>
+              <div class="input-wrap input-wrap--password">
+                <input
+                  type="password"
+                  id="signin-password"
+                  name="password"
+                  class="form-input"
+                  autocomplete="current-password"
+                  placeholder="Enter your password"
+                  required
+                  aria-describedby="signin-password-error"
+                >
+                <button type="button" class="password-toggle" data-toggle-password="signin-password" aria-pressed="false">
+                  Show
+                </button>
+              </div>
+              <p id="signin-password-error" class="form-error" role="alert" hidden></p>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block">Sign In</button>
+          </form>
+
+          <p class="auth-switch">
+            New to KindBridge?
+            <button type="button" class="link-btn" id="switch-to-register">Create an account</button>
+          </p>
+        </div>
+
+        <!-- CREATE ACCOUNT PANEL -->
+        <div id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+          <h2 class="auth-title">Create your account</h2>
+          <p class="auth-subtitle">Choose your role and complete the required fields below.</p>
+
+          <form id="register-form" novalidate>
+            <fieldset class="role-fieldset">
+              <legend class="form-label">Select your role <span class="required-mark" aria-hidden="true">*</span></legend>
+              <div class="role-grid">
+                <label class="role-card">
+                  <input type="radio" name="registerRole" value="beneficiary">
+                  <span class="role-card__header">
+                    <span class="role-card__title">Beneficiary</span>
+                    <span class="role-card__badge" aria-hidden="true">&#10003;</span>
+                  </span>
+                  <span class="role-card__desc">Seeking education or sports support.</span>
+                </label>
+                <label class="role-card">
+                  <input type="radio" name="registerRole" value="volunteer">
+                  <span class="role-card__header">
+                    <span class="role-card__title">Volunteer</span>
+                    <span class="role-card__badge" aria-hidden="true">&#10003;</span>
+                  </span>
+                  <span class="role-card__desc">Joining community support activities.</span>
+                </label>
+              </div>
+              <p id="register-role-error" class="form-error" role="alert" hidden></p>
+            </fieldset>
+
+            <div class="form-group">
+              <label for="register-name" class="form-label">Full name <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="register-name"
+                name="fullName"
+                class="form-input"
+                autocomplete="name"
+                placeholder="e.g., Amir Hassan"
+                required
+                aria-describedby="register-name-error"
+              >
+              <p id="register-name-error" class="form-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="register-email" class="form-label">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="email"
+                id="register-email"
+                name="email"
+                class="form-input"
+                autocomplete="email"
+                placeholder="name@example.org"
+                required
+                aria-describedby="register-email-error"
+              >
+              <p id="register-email-error" class="form-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="register-password" class="form-label">Password <span class="required-mark" aria-hidden="true">*</span></label>
+              <div class="input-wrap input-wrap--password">
+                <input
+                  type="password"
+                  id="register-password"
+                  name="password"
+                  class="form-input"
+                  autocomplete="new-password"
+                  placeholder="At least 8 characters"
+                  required
+                  aria-describedby="register-password-hint register-password-error"
+                >
+                <button type="button" class="password-toggle" data-toggle-password="register-password" aria-pressed="false">
+                  Show
+                </button>
+              </div>
+              <p id="register-password-hint" class="form-hint">Use at least 8 characters.</p>
+              <p id="register-password-error" class="form-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="register-confirm" class="form-label">Confirm password <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="password"
+                id="register-confirm"
+                name="confirmPassword"
+                class="form-input"
+                autocomplete="new-password"
+                placeholder="Re-enter your password"
+                required
+                aria-describedby="register-confirm-error"
+              >
+              <p id="register-confirm-error" class="form-error" role="alert" hidden></p>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block">Create Account</button>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account?
+            <button type="button" class="link-btn" id="switch-to-signin">Sign in</button>
+          </p>
+        </div>
+
+        <!-- Direct Dashboard Previews (preserves existing Figma preview links) -->
+        <div class="preview-box">
+          <p class="preview-box__label">Quick Dashboard Previews</p>
+          <div class="preview-links">
+            <a href="beneficiary-dashboard.html" class="btn btn--outline btn--sm" data-preview="beneficiary">
+              Preview Beneficiary
+            </a>
+            <a href="volunteer-dashboard.html" class="btn btn--outline btn--sm" data-preview="volunteer">
+              Preview Volunteer
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <p class="auth-disclaimer">
+        Preview mode: entries are validated and stored locally in your browser. No live server or database is connected.
+      </p>
+    </main>
+  </div>
+
+  <!-- Cross-module Handoff Modal -->
+  <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" hidden>
+    <div class="modal">
+      <div class="modal__header">
+        <h2 id="info-modal-title" class="modal__title">Module Integration Notice</h2>
+        <button type="button" class="modal__close" data-close-modal aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal__body">
+        <p id="info-modal-body" style="margin-top:0;"></p>
+        <p id="info-modal-note" style="margin-bottom:0;color:var(--color-text-muted);font-size:0.86rem;"></p>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--primary" data-close-modal>Back to Account Access</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
